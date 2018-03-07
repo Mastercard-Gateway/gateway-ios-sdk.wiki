@@ -27,7 +27,9 @@ threeDSecureView.authenticatePayer(htmlBodyContent: "HTML STRING FROM CHECK ENRO
         // failed authentication
     case .completed(status: _, id: let id):
         // continue with the payment for all other statuses
-    default:
+    case .error(let error):
+        // there was an error with the 3-D Secure redirect
+    case .cancelled:
         // authentication was cancelled
     }
 }
