@@ -1,17 +1,27 @@
+# 3-D Secure Authentication
 To support 3-D Secure 1.0 transactions, the Gateway SDK provides a view controller that you can use in your app to help display the 3-D Secure HTML and handle web-page redirects during the process.
 
 ```swift
-// create the Gateway3DSecureViewController and present
+// create the Gateway3DSecureViewController
 let threeDSecureView = Gateway3DSecureViewController(nibName: nil, bundle: nil)
-present(threeDSecureView, animated: true)
 
 // Optionally, customize the presentation
 threeDSecureView.title = "3-D Secure Auth"
 threeDSecureView.navBar.tintColor = UIColor(red: 1, green: 0.357, blue: 0.365, alpha: 1)
 
+// present the 3DSecureViewController
+present(threeDSecureView, animated: true)
+```
+
+While the view is presenting, Provide the 3-D Secure view controller with the html body content that was received from the call to check 3-D Secure enrollment and a completion handler to handle the result.
+
+```swift
 // provide the html content and a handler
-threeDSecureView.authenticatePayer(htmlBodyContent: "HTML STRING FROM CHECK ENROLLMENT") { (authView, result) in
-    authView.dismiss(animated: true)
+threeDSecureView.authenticatePayer(htmlBodyContent: "HTML STRING FROM CHECK ENROLLMENT") { (threeDSView, result) in
+    // dismiss the 3-D Secure view controller
+    threeDSView.dismiss(animated: true)
+
+    // handle the result case
     switch result {
     case .completed(status: "<FAILED STATUS>", id: _):
         // failed authentication
