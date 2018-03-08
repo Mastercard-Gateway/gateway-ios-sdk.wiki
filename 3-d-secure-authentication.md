@@ -4,6 +4,9 @@ To support 3-D Secure 1.0 transactions, the Gateway SDK provides a view controll
 ## Checking Enrollment Status
 After updating a session with card details using the Gateway SDK, your applications should check with the gateway to see if the card is enrolled in 3-D Secure.  Not doing so could result in the payment being declined if the card is enrolled in 3-D Secure.  This is accomplished through your merchant service which calls the Gateway API to check enrollment.  At the time you are checking enrollment, you should provide a redirect url that points to your Merchant Service.
 
+## Handling 3-D Secure Redirect
+When 3-D Secure authentication completes, the Issuer's ACS will redirect the phone's browser to the URL provided during "Check Enrollment Status".  For apps using the Gateway SDK, this is expected to be a URL that is operated by your merchant service.  That URL on the merchant service, should take the PaRes from the redirect and use that to Process the ACS Result with the gateway and then redirect the mobile browser to a specific URL containing the SummaryStatus and 3DSecureID from the Process ACS Result operation.  The structure of that redirect should be "gatewaysdk://3dsecure?summaryStatus=<STATUS>&3DSecureId=<ID>".  This is the URL pattern that signals to the.Gateway3dSecureViewController that the 3-D Secure authentication is complete and the result has been processed.
+
 ## Performing 3-D Secure Authentication
 ```swift
 // create the Gateway3DSecureViewController
