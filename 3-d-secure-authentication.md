@@ -4,6 +4,7 @@ To support 3-D Secure 1.0 transactions, the Gateway SDK provides a view controll
 ## Checking Enrollment Status
 After updating a session with card details using the Gateway SDK, your applications should check with the gateway to see if the card is enrolled in 3-D Secure.  Not doing so could result in the payment being declined if the card is enrolled in 3-D Secure.  This is accomplished through your merchant service which calls the Gateway API to check enrollment.  At the time you are checking enrollment, you should provide a redirect url that points to your Merchant Service.
 
+## Preforming 3-D Secure Authentication
 ```swift
 // create the Gateway3DSecureViewController
 let threeDSecureView = Gateway3DSecureViewController(nibName: nil, bundle: nil)
