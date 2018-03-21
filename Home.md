@@ -46,12 +46,12 @@ request[at: "sourceOfFunds.provided.card.expiry.month"] = "<#expiration month#>"
 request[at: "sourceOfFunds.provided.card.expiry.year"] = "<#expiration year#>"
 
 gateway.updateSession("<#session id#>", apiVersion: <#Gateway API Version#>, payload: request) { (result) in
-switch result {
-case .success(let response):
-print(response.description)
-case .error(let error):
-print(error)
-}
+  switch result {
+  case .success(let response):
+    print(response.description)
+  case .error(let error):
+    print(error)
+  }
 }
 ```
 

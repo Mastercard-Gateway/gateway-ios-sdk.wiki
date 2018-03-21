@@ -65,15 +65,15 @@ threeDSecureView.authenticatePayer(htmlBodyContent: "HTML STRING FROM CHECK ENRO
 // dismiss the 3-D Secure view controller
 threeDSView.dismiss(animated: true)
 
-// handle the result case
-switch result {
-case .completed(status: "<FAILED STATUS>", id: _):
-// failed authentication
-case .completed(status: _, id: let id):
-// continue with the payment for all other statuses
-default:
-// authentication was cancelled
-}
+  // handle the result case
+  switch result {
+  case .completed(status: "<FAILED STATUS>", id: _):
+    // failed authentication
+  case .completed(status: _, id: let id):
+    // continue with the payment for all other statuses
+  default:
+    // authentication was cancelled
+  }
 }
 ```
 
