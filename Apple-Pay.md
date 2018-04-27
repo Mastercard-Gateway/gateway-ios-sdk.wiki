@@ -4,8 +4,8 @@ As an alternative to collecting payment card details using fields, your app may 
 
 * [Configuring Apple Pay](#configuring-apple-pay)
 * [Dislaying the Apple Pay Button](#displaying-the-apple-pay-button)
-* [Constructing and using a `PKPaymentRequest`](#constructing-and-using-a-PKPaymentRequest)
-* [Updating a Session with a `PKPaymentToken`](#updating-a-session-with-a-PKPaymentToken)
+* [Constructing and using a `PKPaymentRequest`](#constructing-and-using-a-pkpaymentrequest)
+* [Updating a Session with a `PKPaymentToken`](#updating-a-session-with-a-pkpaymenttoken)
 * [Completing an Apple Pay Transaction](#completing-an-apple-pay-transaction)
 
 ## Configuring Apple Pay
