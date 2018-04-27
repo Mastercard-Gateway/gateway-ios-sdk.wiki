@@ -5,6 +5,7 @@
   * [Steps](#steps)
 * [Implementation](#implementation)
 * [3-D Secure Authentication](#3-d-secure-authentication)
+* [Apple Pay](#apple-pay)
 * [Tokenization](#tokenization)
 
 ## Basic Transaction Lifecycle
@@ -61,6 +62,11 @@ gateway.updateSession("<#session id#>", apiVersion: <#Gateway API Version#>, pay
 
 For more information, visit the [3-D Secure Authentication wiki page](3d-secure-authentication)
 
+## Apple Pay
+
+As an alternative to collecting payment card details using fields, your app may also use Apple Pay to collect card details.
+
+for more information, visit the [Apple Pay wiki page](apple-pay)
 
 ## Tokenization
 
