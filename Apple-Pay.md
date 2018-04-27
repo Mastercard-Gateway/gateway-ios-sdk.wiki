@@ -13,7 +13,7 @@ As an alternative to collecting payment card details using fields, your app may 
 To accept payments with Apple Pay, you must first configure your app for Apple Pay.  
 For more information see [Configuring Your Environment] in Apple's developer documentation.
 
-\* When creating an Apple Pay Payment Processing Certificate be sure to use the certificate signing request (CSR) provided to you by the Gateway.
+> When creating an Apple Pay Payment Processing Certificate be sure to use the certificate signing request (CSR) provided to you by the Gateway.
 
 ## Displaying the Apple Pay Button
 
