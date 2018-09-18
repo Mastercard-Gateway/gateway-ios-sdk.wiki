@@ -62,8 +62,8 @@ While the view is presenting, Provide the 3-D Secure view controller with the ht
 ```swift
 // provide the html content and a handler
 threeDSecureView.authenticatePayer(htmlBodyContent: "HTML STRING FROM CHECK ENROLLMENT") { (threeDSView, result) in
-// dismiss the 3-D Secure view controller
-threeDSView.dismiss(animated: true)
+  // dismiss the 3-D Secure view controller
+  threeDSView.dismiss(animated: true)
 
   // handle the result case
   switch result {
