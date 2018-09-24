@@ -22,6 +22,10 @@
 * **Merchant Redirect Page:** A landing page that accepts the Issuer's ACS response data and processes it with the Gateway. The resulting information is then sent back to the mobile app by appending it to a custom URL and redirecting the browser. See [Merchant Redirect Page](#merchant-redirect-page) below for more information.
 
 
+### Note
+*API Response* for the enrollment check & authnetication has changed for v47 and later. See below for details.
+
+
 ### Steps
 1. The mobile app requests a new Session from the merchant service. This is an authenticated call, meaning it requires a private API password, which is why it needs to be carried out on a secure server, rather than the mobile device.
 2. The merchant service calls Create a Session on the Gateway.
@@ -33,8 +37,12 @@
 8. The merchant service calls Check 3DS Enrollment on the Gateway, including the redirect URL that will be used during the 3DS operation.
 9. An enrollment status message is returned to the merchant service, including HTML needed in the mobile SDK web view. (There are 2 methods of generating this initial 3DS page. For simplicity, we are illustrating a solution using `pageGenerationMode = 'SIMPLE'`)
 10. The enrollment status and HTML is then returned to the mobile app.
+   * *v46 & below* check `gatewayResponse.3DSecure.summaryStatus`
+   * *v47 & above* check `gatewayResponse.response.gatewayRecommendation`
 11. If enrolled, the mobile app passes the HTML (and an optional page title) to the SDK-provided 3DS web view, where the card holder carries out authentication with their Issuer. If not enrolled, skip to step 13.
-12. After authentication, the Issuer redirects response data to a Merchant Redirect Page. That page process this data and passes back the `summaryStatus` and `3DSecureId` to the app using a custom URL scheme.
+12. After authentication, the Issuer redirects response data to a Merchant Redirect Page. That page process this data and passes back the `Gateway3DSecureResult` to the app using a custom URL scheme.
+  * *v46* check `3DSecure.summaryStatus`
+  * *v47* check `response.gatewayRecommendation`
 13. The app then requests to complete the transaction by sending the `3DSecureId` to the merchant service.
 14. The merchant service performs the appropriate transaction operation with the Gateway.
 15. The Gateway returns the summary of the transaction attempt to the merchant service.
