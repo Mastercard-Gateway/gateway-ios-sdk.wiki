@@ -5,6 +5,7 @@
   * [Steps](#steps)
 * [Implementation](#implementation)
 * [3-D Secure Authentication](#3-d-secure-authentication)
+* [Browser-Payment(Hosted Payment) wiki page](browser-payment)
 * [Apple Pay](#apple-pay)
 * [Tokenization](#tokenization)
 
@@ -61,6 +62,12 @@ gateway.updateSession("<#session id#>", apiVersion: <#Gateway API Version#>, pay
 3-D Secure Authentication provides an extra layer of security by requiring card holders to authenticate a transaction with their card issuer. The SDK supports 3DS 1.0 by providing a web view to help complete the authentication process.
 
 For more information, visit the [3-D Secure Authentication wiki page](3d-secure-authentication)
+
+## Browser base Payment (Hosted Payment)
+
+A browser-based payment (also called a web payment or hosted payment) is a type of online payment flow that happens entirely through a web browser. The payment form or checkout is loaded in the browser on a secure hosted page provided by a payment gateway like Ottu, Stripe, or PayPal.
+
+For more information, visit the [Browser-Payment(Hosted Payment) wiki page](browser-payment)
 
 ## Apple Pay
 
