@@ -40,7 +40,7 @@
    * *v46 & below* check `gatewayResponse.3DSecure.summaryStatus`
    * *v47 & above* check `gatewayResponse.response.gatewayRecommendation`
 11. If enrolled, the mobile app passes the HTML (and an optional page title) to the SDK-provided 3DS web view, where the card holder carries out authentication with their Issuer. If not enrolled, skip to step 13.
-12. After authentication, the Issuer redirects response data to a Merchant Redirect Page. That page process this data and passes back the `Gateway3DSecureResult` to the app using a custom URL scheme.
+12. After authentication, the Issuer redirects response data to a Merchant Redirect Page. That page process this data and passes back the `GatewayPaymentResult` to the app using a custom URL scheme.
   * *v46* check `3DSecure.summaryStatus`
   * *v47* check `response.gatewayRecommendation`
 13. The app then requests to complete the transaction by sending the `3DSecureId` to the merchant service.
@@ -75,11 +75,11 @@ threeDSecureView.authenticatePayer(htmlBodyContent: "HTML STRING FROM CHECK ENRO
 
   // handle the result case
   switch result {
-  case .completed(status: "<FAILED STATUS>", id: _):
-    // failed authentication
-  case .completed(status: _, id: let id):
-    // continue with the payment for all other statuses
-  default:
+  case .completed(gatewayResult: let response):
+    // check `result` and `response.gatewayCode` to update order/transaction status
+  case .error(let error)::
+    // failed authentication along with error object of type `GatewayPaymentError`
+  case .cancelled:
     // authentication was cancelled
   }
 }
@@ -87,4 +87,4 @@ threeDSecureView.authenticatePayer(htmlBodyContent: "HTML STRING FROM CHECK ENRO
 
 
 ## Merchant Redirect Page
-When 3-D Secure authentication completes, the Issuer's ACS will redirect the phone's browser to the URL provided during **Check Enrollment Status**. For apps using the Gateway SDK, this is expected to be a URL to a page hosted by your merchant service. That page should accept the `PaRes` data from the redirect and process it with the Gateway using the Process ACS Result method. The response data from this call should be placed in a mobile-specific redirect URL containing `summaryStatus` and `3DSecureID`. The structure of that URL should be `gatewaysdk://3dsecure?summaryStatus=&3DSecureId=`. This is the URL pattern that signals to the SDK that 3-D Secure authentication is complete and the result has been processed. The SDK will then deliver the message back to the app thru the appropriate callback method.
+When 3-D Secure authentication completes, the Issuer's ACS will redirect the phone's browser to the URL provided during **Check Enrollment Status**. For apps using the Gateway SDK, this is expected to be a URL to a page hosted by your merchant service. That page should accept the `PaRes` data from the redirect and process it with the Gateway using the Process ACS Result method. The response data from this call should be placed in a mobile-specific redirect URL containing `summaryStatus` and `3DSecureID`. The structure of that URL should be `gatewaysdk://3dsecure?acsResult=`. This is the URL pattern that signals to the SDK that 3-D Secure authentication is complete and the result has been processed. The SDK will then deliver the message back to the app thru the appropriate callback method.
